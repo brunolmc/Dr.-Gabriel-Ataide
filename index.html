@@ -112,6 +112,8 @@
   .approach{position:relative;overflow:hidden;background:var(--petrol-900);color:var(--text-on-dark)}
   .approach .blob.b1{background:var(--petrol-500);width:520px;height:520px;top:-160px;left:-120px}
   .approach .blob.b2{background:var(--green-600);width:460px;height:460px;bottom:-200px;right:-100px;animation-delay:-6s}
+  .approach .mark{position:absolute;z-index:1;right:-90px;top:50%;transform:translateY(-50%);width:620px;max-width:62vw;opacity:.07;pointer-events:none;user-select:none}
+  .approach .mark img{width:100%;display:block}
   .approach .inner{position:relative;z-index:2}
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px}
   .step{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.11);border-radius:18px;padding:30px 28px;backdrop-filter:blur(4px)}
@@ -132,6 +134,15 @@
   .faq.open button .chev{transform:rotate(180deg)}
   .faq .ans{max-height:0;overflow:hidden;transition:max-height .4s var(--ease-standard)}
   .faq .ans p{font-size:16px;line-height:1.65;color:var(--text-body);margin:0 4px 24px;font-weight:300}
+
+  /* ---- formação ---- */
+  .edu{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+  .edu-item{display:flex;gap:18px;align-items:flex-start;background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:18px;padding:28px 26px;box-shadow:var(--shadow-sm);transition:transform .3s var(--ease-standard),box-shadow .3s var(--ease-standard)}
+  .edu-item:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+  .edu-item .ic{width:50px;height:50px;border-radius:14px;background:var(--green-100);display:flex;align-items:center;justify-content:center;flex:none;color:var(--color-accent-hover)}
+  .edu-item h3{font-family:var(--font-serif);font-size:19px;font-weight:600;color:var(--text-strong);margin:0 0 6px;line-height:1.22}
+  .edu-item p{font-size:15px;line-height:1.5;color:var(--text-muted);margin:0 0 12px;font-weight:300}
+  .edu-item .tag{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.03em;color:var(--petrol-700);background:var(--petrol-100);border:1px solid var(--petrol-200);border-radius:999px;padding:5px 13px}
 
   /* ---- contato ---- */
   .contact{position:relative;overflow:hidden}
@@ -178,6 +189,8 @@
     .hero-media .halo{display:none}
     .trust .row{grid-template-columns:1fr 1fr;gap:26px}
     .proc-grid,.steps{grid-template-columns:1fr}
+    .edu{grid-template-columns:1fr}
+    .approach .mark{right:-140px;width:420px;opacity:.05}
     .about-media .badge{left:12px}
     section.pad{padding:74px 0}
   }
@@ -201,6 +214,7 @@
     </a>
     <nav class="main">
       <a href="#sobre">Sobre</a>
+      <a href="#formacao">Formação</a>
       <a href="#procedimentos">Procedimentos</a>
       <a href="#abordagem">Abordagem</a>
       <a href="#duvidas">Dúvidas</a>
@@ -223,7 +237,7 @@
     <div data-reveal>
       <span class="eyebrow-chip"><i data-lucide="shield-check" style="width:15px;height:15px"></i> Especialista · dupla titulação (RQE)</span>
       <h1>Cuidado do aparelho digestivo, <span class="grad-text">minimamente invasivo</span>.</h1>
-      <p class="lead">Recebeu a indicação de uma cirurgia ou um exame encontrou algo? O primeiro passo é entender com calma o que está acontecendo. Avalio cada caso, explico cada etapa e busco a via minimamente invasiva, com segurança e cuidado.</p>
+      <p class="lead">Recebeu a indicação de uma cirurgia ou um exame encontrou algo? O primeiro passo é entender com calma o que está acontecendo. Avalio cada caso, explico cada etapa e busco a via minimamente invasiva, com segurança, cuidado e me baseando nas melhores evidências científicas.</p>
       <div class="hero-cta">
         <a class="btn btn-wa btn-lg" href="https://wa.me/5538991721201?text=Ol%C3%A1%2C%20Dr.%20Gabriel.%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.75 14.06c-.24.68-1.2 1.19-1.67 1.26-.42.06-.95.09-1.53-.1-.35-.11-.8-.26-1.38-.51-2.44-1.05-4.03-3.5-4.15-3.66-.12-.16-.99-1.31-.99-2.51s.63-1.79.85-2.03c.22-.24.48-.3.64-.3.16 0 .32 0 .46.01.15.01.35-.06.54.41.2.48.68 1.66.74 1.78.06.12.1.26.02.42-.08.16-.12.26-.24.4l-.36.42c-.12.12-.24.25-.1.49.14.24.62 1.03 1.34 1.67.92.82 1.7 1.08 1.94 1.2.24.12.38.1.52-.06.14-.16.6-.71.76-.95.16-.24.32-.2.54-.12.22.08 1.41.67 1.65.79.24.12.4.18.46.28.06.1.06.59-.14 1.15Z"/></svg>
@@ -240,14 +254,6 @@
     <div class="hero-media" data-reveal>
       <div class="halo"></div>
       <div class="frame"><img src="assets/foto-2.jpeg" alt="Dr. Gabriel Monção"></div>
-      <div class="pill p1">
-        <span class="ic"><i data-lucide="video" style="width:20px;height:20px;color:var(--color-accent-hover)"></i></span>
-        <span><span class="pt">Videolaparoscopia</span><br><span class="ps">Técnica de precisão</span></span>
-      </div>
-      <div class="pill p2">
-        <span class="ic"><i data-lucide="messages-square" style="width:20px;height:20px;color:var(--color-accent-hover)"></i></span>
-        <span><span class="pt">Explicado com calma</span><br><span class="ps">Do diagnóstico ao pós</span></span>
-      </div>
     </div>
   </div>
 </section>
@@ -257,9 +263,9 @@
   <div class="blob"></div>
   <div class="wrap row">
     <div class="cell" data-reveal><span class="ic"><i data-lucide="award" style="width:22px;height:22px"></i></span><span><span class="n">2</span><span class="l"> titulações RQE<br>Geral + Ap. Digestivo</span></span></div>
-    <div class="cell" data-reveal><span class="ic"><i data-lucide="scan-line" style="width:22px;height:22px"></i></span><span><span class="l"><b style="color:#fff;font-size:17px">Minimamente invasiva</b><br>menos dor, cicatrizes menores</span></span></div>
+    <div class="cell" data-reveal><span class="ic"><i data-lucide="scan-line" style="width:22px;height:22px"></i></span><span><span class="l"><b style="color:#fff;font-size:17px">Menos dor</b><br>cicatrizes menores</span></span></div>
+    <div class="cell" data-reveal><span class="ic"><i data-lucide="heart-handshake" style="width:22px;height:22px"></i></span><span><span class="l"><b style="color:#fff;font-size:17px">Atendimento humanizado</b><br>Orientação com clareza</span></span></div>
     <div class="cell" data-reveal><span class="ic"><i data-lucide="map-pin" style="width:22px;height:22px"></i></span><span><span class="l"><b style="color:#fff;font-size:17px">Belo Horizonte</b><br>Minas Gerais</span></span></div>
-    <div class="cell" data-reveal><span class="ic"><i data-lucide="messages-square" style="width:22px;height:22px"></i></span><span><span class="l"><b style="color:#fff;font-size:17px">Atendimento próximo</b><br>orientação com clareza</span></span></div>
   </div>
 </div>
 
@@ -268,16 +274,52 @@
   <div class="wrap about-grid">
     <div class="about-media" data-reveal>
       <img src="assets/foto-1.jpeg" alt="Dr. Gabriel Monção">
-      <div class="badge"><div class="q">"Um cirurgião em quem confiar num momento de medo."</div></div>
     </div>
     <div data-reveal>
       <div class="sec-eyebrow">Sobre o Dr. Gabriel</div>
-      <h2 class="sec-title">Autoridade técnica que acalma, não que intimida.</h2>
-      <p class="sec-sub">Cirurgião geral e do aparelho digestivo, dedicado à cirurgia minimamente invasiva. O que os pacientes mais destacam é a segurança que ele transmite e a clareza com que explica cada passo.</p>
+      <h2 class="sec-title">O equilíbrio da qualidade técnica e do cuidado individualizado</h2>
+      <p class="sec-sub">Cirurgião geral e do aparelho digestivo, dedicado à cirurgia minimamente invasiva. O melhor cuidado, com segurança, clareza e amparo.</p>
       <div class="pillars">
-        <div class="pillar"><span class="ic"><i data-lucide="shield-check" style="width:24px;height:24px"></i></span><div><h3>Confiança que acalma</h3><p>Você entende o seu caso e decide com segurança, sem pressa e sem alarmismo.</p></div></div>
-        <div class="pillar"><span class="ic"><i data-lucide="scan-line" style="width:24px;height:24px"></i></span><div><h3>Técnica e modernidade</h3><p>Cirurgia videolaparoscópica: pequenas incisões, precisão e recuperação mais rápida.</p></div></div>
-        <div class="pillar"><span class="ic"><i data-lucide="heart-handshake" style="width:24px;height:24px"></i></span><div><h3>Acolhimento didático</h3><p>Explico cada etapa com clareza e no seu tempo, do diagnóstico ao pós-operatório.</p></div></div>
+        <div class="pillar"><span class="ic"><i data-lucide="scan-line" style="width:24px;height:24px"></i></span><div><h3>Técnica e modernidade</h3><p>Cirurgia videolaparoscópica: pequenas incisões, precisão técnica, menos dor no pós-operatório e retorno mais rápido às suas atividades.</p></div></div>
+        <div class="pillar"><span class="ic"><i data-lucide="clipboard-list" style="width:24px;height:24px"></i></span><div><h3>Personalização do atendimento</h3><p>Estudo as particularidades do seu caso e elaboro um plano de cuidados personalizado e embasado nas evidências científicas mais atuais.</p></div></div>
+        <div class="pillar"><span class="ic"><i data-lucide="heart-handshake" style="width:24px;height:24px"></i></span><div><h3>Acolhimento didático</h3><p>Explico cada etapa do seu tratamento com clareza e paciência, para que você não só compreenda, como participe das decisões.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMAÇÃO -->
+<section class="pad" id="formacao" style="background:var(--surface-soft)">
+  <div class="wrap">
+    <div class="sec-head center" data-reveal>
+      <div class="sec-eyebrow">Formação</div>
+      <h2 class="sec-title">Mais de 12 anos dedicados à Medicina</h2>
+      <p class="sec-sub">Especialista duplamente qualificado.</p>
+    </div>
+    <div class="edu">
+      <div class="edu-item" data-reveal>
+        <span class="ic"><i data-lucide="graduation-cap" style="width:24px;height:24px"></i></span>
+        <div>
+          <h3>Graduação em Medicina</h3>
+          <p>Universidade Estadual de Montes Claros (UNIMONTES)</p>
+          <span class="tag">CRM-MG 82743</span>
+        </div>
+      </div>
+      <div class="edu-item" data-reveal>
+        <span class="ic"><i data-lucide="stethoscope" style="width:24px;height:24px"></i></span>
+        <div>
+          <h3>Residência em Cirurgia Geral</h3>
+          <p>Hospital Universitário Clemente de Faria (HUCF)</p>
+          <span class="tag">RQE 62392</span>
+        </div>
+      </div>
+      <div class="edu-item" data-reveal>
+        <span class="ic"><i data-lucide="award" style="width:24px;height:24px"></i></span>
+        <div>
+          <h3>Residência em Cirurgia do Aparelho Digestivo</h3>
+          <p>Hospital Governador Israel Pinheiro (HGIP/IPSEMG)</p>
+          <span class="tag">RQE 70182</span>
+        </div>
       </div>
     </div>
   </div>
@@ -292,12 +334,12 @@
       <p class="sec-sub">Quando há indicação cirúrgica, priorizo a técnica videolaparoscópica. Cada caso é avaliado individualmente.</p>
     </div>
     <div class="proc-grid">
-      <div class="proc" data-reveal><span class="ic"><i data-lucide="droplet" style="width:26px;height:26px"></i></span><h3>Vesícula</h3><p>Retirada da vesícula (colecistectomia) por videolaparoscopia, com pequenas incisões e retorno mais rápido à rotina.</p></div>
-      <div class="proc" data-reveal><span class="ic"><i data-lucide="shield-plus" style="width:26px;height:26px"></i></span><h3>Hérnias</h3><p>Correção de hérnias da parede abdominal e inguinais pela via minimamente invasiva, com técnica atual.</p></div>
-      <div class="proc" data-reveal><span class="ic"><i data-lucide="flame" style="width:26px;height:26px"></i></span><h3>Refluxo</h3><p>Avaliação e tratamento cirúrgico do refluxo gastroesofágico quando indicado, discutindo as alternativas.</p></div>
-      <div class="proc" data-reveal><span class="ic"><i data-lucide="thermometer" style="width:26px;height:26px"></i></span><h3>Apendicite</h3><p>Apendicectomia videolaparoscópica, conduta segura para o quadro agudo.</p></div>
-      <div class="proc" data-reveal><span class="ic"><i data-lucide="microscope" style="width:26px;height:26px"></i></span><h3>Achados em exames</h3><p>Nódulos, cistos e alterações do aparelho digestivo encontrados em exames: avalio e oriento a melhor conduta.</p></div>
-      <div class="proc" data-reveal><span class="ic"><i data-lucide="hand-heart" style="width:26px;height:26px"></i></span><h3>Casos oncológicos</h3><p>Acompanhamento cuidadoso do aparelho digestivo, com foco em conduta, seguimento e cuidado a cada etapa.</p></div>
+      <div class="proc" data-reveal><span class="ic"><i data-lucide="droplet" style="width:26px;height:26px"></i></span><h3>Vesícula e vias biliares</h3><p>Tratamento de cálculos, pólipos, cistos e neoplasias da vesícula biliar e das vias biliares (colecistectomia, exploração das vias biliares e derivação biliodigestiva).</p></div>
+      <div class="proc" data-reveal><span class="ic"><i data-lucide="shield-plus" style="width:26px;height:26px"></i></span><h3>Hérnias</h3><p>Inguinais, femorais, umbilicais, epigástricas e incisionais. Correção segura, reforçada com tela e realizada, sempre que possível, por técnica minimamente invasiva.</p></div>
+      <div class="proc" data-reveal><span class="ic"><i data-lucide="flame" style="width:26px;height:26px"></i></span><h3>Refluxo, hérnia de hiato e megaesôfago</h3><p>Avaliação e tratamento cirúrgico do refluxo gastroesofágico, da hérnia de hiato e da acalasia, quando indicado, discutindo as alternativas disponíveis.</p></div>
+      <div class="proc" data-reveal><span class="ic"><i data-lucide="scale" style="width:26px;height:26px"></i></span><h3>Obesidade e síndrome metabólica</h3><p>Estudo o seu caso para oferecer o tratamento mais indicado, entre o uso de canetas emagrecedoras (análogos de GLP-1) ou cirurgia bariátrica (Bypass ou Sleeve).</p></div>
+      <div class="proc" data-reveal><span class="ic"><i data-lucide="hand-heart" style="width:26px;height:26px"></i></span><h3>Casos oncológicos</h3><p>Avaliação, estadiamento, cirurgia e seguimento oncológico das neoplasias do trato digestivo (esôfago, estômago, pâncreas, fígado, vias biliares, intestino delgado e intestino grosso).</p></div>
+      <div class="proc" data-reveal><span class="ic"><i data-lucide="file-search" style="width:26px;height:26px"></i></span><h3>Segunda opinião</h3><p>Recebeu um diagnóstico ou indicação cirúrgica, mas não está seguro se esse é o tratamento mais adequado? Avalio seu caso e oriento a melhor conduta baseada nas evidências científicas.</p></div>
     </div>
   </div>
 </section>
@@ -306,16 +348,17 @@
 <section class="pad approach" id="abordagem">
   <div class="blob b1"></div>
   <div class="blob b2"></div>
+  <div class="mark"><img src="assets/logo-mono-white.png" alt="" aria-hidden="true"></div>
   <div class="wrap inner">
     <div class="sec-head center" data-reveal>
       <div class="sec-eyebrow" style="color:var(--green-300)">A abordagem</div>
-      <h2 class="sec-title" style="color:#fff">Minimamente invasiva, <span class="grad-text">mais clara</span>.</h2>
-      <p class="sec-sub" style="color:rgba(238,243,248,.82)">A via videolaparoscópica é o caminho que busco sempre que é seguro para o seu caso.</p>
+      <h2 class="sec-title" style="color:#fff">A abordagem minimamente invasiva, <span class="grad-text">baseada em evidências</span></h2>
+      <p class="sec-sub" style="color:rgba(238,243,248,.82)">Busco a via videolaparoscópica sempre que for a mais segura para o seu caso. Dedico diariamente meus estudos às melhores e mais atuais evidências científicas para oferecer o melhor tratamento.</p>
     </div>
     <div class="steps">
-      <div class="step" data-reveal><div class="num">Etapa 01</div><span class="ic"><i data-lucide="messages-square" style="width:24px;height:24px"></i></span><h3>Conversa</h3><p>Entendemos juntos o seu caso, os exames e as opções, sem pressa.</p></div>
-      <div class="step" data-reveal><div class="num">Etapa 02</div><span class="ic"><i data-lucide="video" style="width:24px;height:24px"></i></span><h3>Via minimamente invasiva</h3><p>Quando indicada, a cirurgia videolaparoscópica: pequenas incisões, câmera e precisão.</p></div>
-      <div class="step" data-reveal><div class="num">Etapa 03</div><span class="ic"><i data-lucide="leaf" style="width:24px;height:24px"></i></span><h3>Recuperação</h3><p>Menos dor e cicatrizes menores tendem a favorecer um retorno mais rápido à rotina.</p></div>
+      <div class="step" data-reveal><div class="num">Etapa 01</div><span class="ic"><i data-lucide="messages-square" style="width:24px;height:24px"></i></span><h3>Consulta</h3><p>Entendemos juntos o seu caso, analiso seus exames, apresento as opções disponíveis e elaboramos um plano de cuidados personalizado.</p></div>
+      <div class="step" data-reveal><div class="num">Etapa 02</div><span class="ic"><i data-lucide="video" style="width:24px;height:24px"></i></span><h3>Tratamento</h3><p>Executamos o plano terapêutico e, quando indicada a cirurgia, priorizo a abordagem minimamente invasiva.</p></div>
+      <div class="step" data-reveal><div class="num">Etapa 03</div><span class="ic"><i data-lucide="leaf" style="width:24px;height:24px"></i></span><h3>Recuperação e seguimento</h3><p>Avaliamos a resposta do seu organismo ao tratamento realizado e damos continuidade aos cuidados.</p></div>
     </div>
     <div class="bene" data-reveal>
       <span><i data-lucide="check" style="width:18px;height:18px"></i> Menos dor</span>
@@ -337,7 +380,8 @@
     <div class="faq-grid">
       <div class="faq" data-reveal><button>O que é cirurgia minimamente invasiva?<i data-lucide="chevron-down" class="chev" style="width:24px;height:24px"></i></button><div class="ans"><p>É a técnica realizada por pequenas incisões, com o auxílio de uma câmera (videolaparoscopia), em vez de um corte grande. Tende a significar menos dor, cicatrizes menores e recuperação mais rápida, sempre que for segura para o seu caso.</p></div></div>
       <div class="faq" data-reveal><button>Recebi a indicação de cirurgia. Vale uma segunda opinião?<i data-lucide="chevron-down" class="chev" style="width:24px;height:24px"></i></button><div class="ans"><p>Sim. Entender o diagnóstico e as opções com calma é parte do cuidado. Na avaliação, explico o seu caso e as alternativas para que você decida com segurança.</p></div></div>
-      <div class="faq" data-reveal><button>Como funciona o agendamento?<i data-lucide="chevron-down" class="chev" style="width:24px;height:24px"></i></button><div class="ans"><p>O agendamento é feito pelo WhatsApp (38) 99172-1201. Você pode enviar uma mensagem contando um pouco do seu caso, sem urgência.</p></div></div>
+      <div class="faq" data-reveal><button>Como funciona o agendamento?<i data-lucide="chevron-down" class="chev" style="width:24px;height:24px"></i></button><div class="ans"><p>O agendamento é feito pelo WhatsApp (38) 99172-1201. Você pode enviar uma mensagem contando um pouco do seu caso e programaremos sua consulta.</p></div></div>
+      <div class="faq" data-reveal><button>Onde o Dr. Gabriel atende e opera?<i data-lucide="chevron-down" class="chev" style="width:24px;height:24px"></i></button><div class="ans"><p>Atendo na cidade de Belo Horizonte, Minas Gerais. Para facilitar seu acesso, disponho de opções de consultórios em diferentes bairros e realizo cirurgias em diversos hospitais de Belo Horizonte e Nova Lima. Entre em contato para escolhermos a opção mais cômoda para você.</p></div></div>
       <div class="faq" data-reveal><button>Quais áreas o Dr. Gabriel atende?<i data-lucide="chevron-down" class="chev" style="width:24px;height:24px"></i></button><div class="ans"><p>Cirurgia geral e cirurgia do aparelho digestivo, com dupla titulação (RQE 62392 e RQE 70182), com foco na abordagem minimamente invasiva.</p></div></div>
     </div>
   </div>
@@ -382,7 +426,7 @@
     <div class="top">
       <div>
         <div class="brand" style="gap:14px">
-          <img src="assets/logo-mono-white.png" alt="" style="width:52px;height:52px;object-fit:contain">
+          <img src="assets/logo-mono-white.png" alt="" style="width:78px;height:78px;object-fit:contain">
           <span><span class="bt" style="font-family:var(--font-serif);font-weight:600;font-size:20px">Dr. Gabriel Monção</span><br><span class="bs" style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--green-300);font-weight:600">Cirurgia do Aparelho Digestivo</span></span>
         </div>
         <div class="cred">CRM-MG 82743 · RQE 62392 · RQE 70182</div>
