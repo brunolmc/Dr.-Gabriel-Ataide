@@ -101,8 +101,9 @@
   .pillar p{font-size:15.5px;line-height:1.55;color:var(--text-muted);margin:0}
 
   /* ---- procedimentos ---- */
-  .proc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}
-  .proc{background:var(--surface-card);border:1px solid var(--border-subtle);border-top:3px solid var(--color-accent);border-radius:18px;padding:30px 28px;transition:transform .3s var(--ease-standard),box-shadow .3s var(--ease-standard);box-shadow:var(--shadow-sm)}
+  .proc-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:22px;margin-top:50px;align-items:stretch}
+  .proc{grid-column:span 2;display:flex;flex-direction:column;background:var(--surface-card);border:1px solid var(--border-subtle);border-top:3px solid var(--color-accent);border-radius:18px;padding:30px 28px;transition:transform .3s var(--ease-standard),box-shadow .3s var(--ease-standard);box-shadow:var(--shadow-sm)}
+  .proc:nth-child(4){grid-column:2/span 2}
   .proc:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
   .proc .ic{width:52px;height:52px;border-radius:14px;background:var(--surface-soft);display:flex;align-items:center;justify-content:center;color:var(--color-accent-hover);margin-bottom:16px}
   .proc h3{font-family:var(--font-serif);font-size:22px;font-weight:600;color:var(--text-strong);margin:0 0 9px}
@@ -189,6 +190,7 @@
     .hero-media .halo{display:none}
     .trust .row{grid-template-columns:1fr 1fr;gap:26px}
     .proc-grid,.steps{grid-template-columns:1fr}
+    .proc,.proc:nth-child(4){grid-column:auto}
     .edu{grid-template-columns:1fr}
     .approach .mark{right:-140px;width:420px;opacity:.05}
     .about-media .badge{left:12px}
