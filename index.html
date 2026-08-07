@@ -154,6 +154,10 @@
   .field input,.field textarea{width:100%;box-sizing:border-box;padding:13px 15px;font-family:var(--font-body);font-size:16px;color:var(--text-strong);background:var(--white);border:1px solid var(--border-default);border-radius:10px;outline:none;transition:border-color .15s,box-shadow .15s}
   .field input:focus,.field textarea:focus{border-color:var(--color-accent);box-shadow:var(--shadow-focus)}
   .info-item{display:flex;gap:15px;align-items:center;padding:16px 0;border-bottom:1px solid var(--border-subtle)}
+  a.info-link{text-decoration:none;transition:opacity .2s var(--ease-standard)}
+  a.info-link:hover{opacity:.72;color:inherit}
+  .ig-link{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;color:var(--color-primary);border:1px solid var(--border-strong);flex:none;transition:background .2s var(--ease-standard),border-color .2s var(--ease-standard)}
+  .ig-link:hover{background:var(--surface-sunken);border-color:var(--color-primary);color:var(--color-primary)}
   .info-item .ic{width:46px;height:46px;border-radius:12px;background:var(--surface-soft);display:flex;align-items:center;justify-content:center;color:var(--color-primary);flex:none}
   .info-item .t{font-size:13px;color:var(--text-muted);letter-spacing:.02em}
   .info-item .v{font-size:17px;color:var(--text-strong);font-weight:600}
@@ -223,6 +227,7 @@
       <a href="#contato">Contato</a>
     </nav>
     <div style="display:flex;align-items:center;gap:12px">
+      <a class="ig-link" href="https://instagram.com/gabriel.atm" target="_blank" rel="noopener" aria-label="Instagram do Dr. Gabriel Monção"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="21" height="21"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"></circle></svg></a>
       <a class="btn btn-wa" href="https://wa.me/5538991721201?text=Ol%C3%A1%2C%20Dr.%20Gabriel.%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.75 14.06c-.24.68-1.2 1.19-1.67 1.26-.42.06-.95.09-1.53-.1-.35-.11-.8-.26-1.38-.51-2.44-1.05-4.03-3.5-4.15-3.66-.12-.16-.99-1.31-.99-2.51s.63-1.79.85-2.03c.22-.24.48-.3.64-.3.16 0 .32 0 .46.01.15.01.35-.06.54.41.2.48.68 1.66.74 1.78.06.12.1.26.02.42-.08.16-.12.26-.24.4l-.36.42c-.12.12-.24.25-.1.49.14.24.62 1.03 1.34 1.67.92.82 1.7 1.08 1.94 1.2.24.12.38.1.52-.06.14-.16.6-.71.76-.95.16-.24.32-.2.54-.12.22.08 1.41.67 1.65.79.24.12.4.18.46.28.06.1.06.59-.14 1.15Z"/></svg>
         Agendar
@@ -394,7 +399,7 @@
       </div>
       <div style="margin-top:26px">
         <div class="info-item"><span class="ic"><i data-lucide="map-pin" style="width:22px;height:22px"></i></span><span><span class="t">Localização</span><br><span class="v">Belo Horizonte · MG</span></span></div>
-        <div class="info-item"><span class="ic"><i data-lucide="at-sign" style="width:22px;height:22px"></i></span><span><span class="t">Instagram</span><br><span class="v">@gabriel.atm</span></span></div>
+        <a class="info-item info-link" href="https://instagram.com/gabriel.atm" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"></circle></svg></span><span><span class="t">Instagram</span><br><span class="v">@gabriel.atm</span></span></a>
         <div class="info-item" style="border-bottom:none"><span class="ic"><i data-lucide="badge-check" style="width:22px;height:22px"></i></span><span><span class="t">Registro</span><br><span class="v">CRM-MG 82743 · RQE 62392 · RQE 70182</span></span></div>
       </div>
     </div>
@@ -402,7 +407,7 @@
       <form onsubmit="return sendWa(event)">
         <div class="field"><label for="nome">Seu nome</label><input id="nome" type="text" placeholder="Como podemos te chamar?" required></div>
         <div class="field"><label for="fone">WhatsApp</label><input id="fone" type="text" placeholder="(  ) _____-____"></div>
-        <div class="field"><label for="msg">Conte um pouco do seu caso</label><textarea id="msg" rows="5" placeholder="Sem urgência. Nossa equipe retorna o contato."></textarea></div>
+        <div class="field"><label for="msg">Conte um pouco do seu caso</label><textarea id="msg" rows="5" placeholder="Nossa equipe retorna o contato."></textarea></div>
         <button class="btn btn-wa btn-lg" type="submit" style="width:100%">
           <i data-lucide="send" style="width:18px;height:18px"></i> Enviar pelo WhatsApp
         </button>
@@ -424,7 +429,7 @@
         <div class="cred">CRM-MG 82743 · RQE 62392 · RQE 70182</div>
       </div>
       <div class="soc">
-        <a href="https://instagram.com/gabriel.atm" target="_blank" rel="noopener" aria-label="Instagram"><i data-lucide="at-sign" style="width:20px;height:20px"></i></a>
+        <a href="https://instagram.com/gabriel.atm" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"></circle></svg></a>
         <a href="https://wa.me/5538991721201" target="_blank" rel="noopener" aria-label="WhatsApp"><i data-lucide="message-circle" style="width:20px;height:20px"></i></a>
       </div>
     </div>
